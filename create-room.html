@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ChatChamber - Create Room</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="login-body"> <!-- Use the same body class for consistent background -->
+
+    <!-- Animated Glow Blobs -->
+    <div class="glow-circle circle1"></div>
+    <div class="glow-circle circle2"></div>
+
+    <div class="create-room-card login-animate"> <!-- Added login-animate for pop-in effect -->
+
+        <h2 class="title-glow">Create Room</h2>
+        <p class="subtitle" style="margin-bottom: 25px;">Customize your chat space.</p>
+
+        <!-- Room ID -->
+        <div class="input-group">
+            <input id="roomIdInput"
+                   class="input-field"
+                   placeholder="Enter a custom Room ID" />
+            <button onclick="autoGenRoom()" class="gen-btn neon-outline-btn">Generate</button>
+        </div>
+
+        <!-- Max Users -->
+        <input id="maxUsersInput"
+               type="number"
+               class="input-field"
+               placeholder="Max Users (e.g., 2, 5, 10...)">
+
+        <!-- Session Time -->
+        <input id="sessionTimeInput"
+               type="number"
+               class="input-field"
+               placeholder="Session Time in minutes (optional)">
+
+        <button onclick="createRoomFromForm()" class="create-room-btn neon-btn">Create & Join Room</button>
+
+        <a href="room.html" class="back-link">Back to Lobby</a>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>

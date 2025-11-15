@@ -1,0 +1,586 @@
+/* ---------------------------------------------------
+   GLOBAL STYLING
+--------------------------------------------------- */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* Base style for pages with the modern animated background */
+.login-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #151627, #0d0d15);
+    overflow: hidden;
+}
+
+/* Floating neon glowing blobs */
+.glow-circle {
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    filter: blur(100px);
+    animation: blobMove 12s infinite alternate ease-in-out;
+    z-index: -2;
+}
+
+.circle1 {
+    background: rgba(0, 200, 255, 0.35);
+    top: -80px;
+    left: -80px;
+}
+
+.circle2 {
+    background: rgba(170, 50, 255, 0.35);
+    bottom: -100px;
+    right: -70px;
+}
+
+@keyframes blobMove {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(40px, -30px) scale(1.2); }
+}
+
+/* Pop-in animation for cards */
+.login-animate {
+    animation: popIn 0.7s ease-out;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.7); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* General button styles */
+button {
+    border: none;
+    outline: none;
+    cursor: pointer;
+}
+
+/* Glowing title text */
+.title-glow {
+    font-size: 35px;
+    margin: 0;
+    text-shadow: 0 0 12px rgba(0, 200, 255, 0.7);
+}
+
+.subtitle {
+    opacity: 0.7;
+    margin-bottom: 30px;
+}
+
+/* General input field styles */
+.input-field {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(0, 0, 0, 0.2);
+    color: white;
+    font-size: 15px;
+    margin-top: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-field::placeholder {
+    color: rgba(255,255,255,0.5);
+}
+
+.input-field:focus {
+    border-color: #00c8ff;
+    box-shadow: 0 0 10px rgba(0, 200, 255, 0.5);
+}
+
+
+/* General neon button styles */
+.neon-btn {
+    background: linear-gradient(135deg, #00eaff, #007bff);
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    font-weight: 600;
+    box-shadow: 0 0 15px rgba(0, 200, 255, 0.5);
+    transition: 0.3s;
+}
+
+.neon-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0, 200, 255, 0.8);
+}
+
+.neon-outline-btn {
+    background: transparent;
+    border: 2px solid #00c8ff;
+    color: #00d8ff;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.neon-outline-btn:hover {
+    background: rgba(0, 200, 255, 0.1);
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 200, 255, 0.6);
+}
+
+
+/* ---------------------------------------------------
+   LOGIN PAGE
+--------------------------------------------------- */
+.login-card {
+    width: 340px;
+    padding: 35px;
+    text-align: center;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 25px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 35px rgba(0,0,0,0.35);
+}
+
+.google-btn,
+.email-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.google-btn img {
+    width: 22px;
+}
+
+/* ---------------------------------------------------
+   LOBBY / ROOM PAGE
+--------------------------------------------------- */
+.top-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10;
+}
+
+.profile-info-trigger {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 30px;
+    transition: background-color 0.3s;
+}
+
+.profile-info-trigger:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.profile-pic {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.logout-btn {
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #ff477e, #ff7096);
+    border-radius: 25px;
+    color: #fff;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255, 105, 135, 0.4);
+}
+
+.lobby-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.lobby-card {
+    width: 420px;
+    padding: 35px 40px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 25px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 35px rgba(0,0,0,0.35);
+    text-align: center;
+}
+
+.lobby-card h2 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.join-section {
+    display: flex;
+    gap: 10px;
+}
+
+.join-section .input-field {
+    flex-grow: 1;
+    margin: 0;
+    font-size: 16px;
+}
+
+.join-section .neon-btn {
+    flex-shrink: 0;
+    font-size: 16px;
+    padding: 0 25px;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: rgba(255,255,255,0.4);
+    font-weight: 600;
+    font-size: 14px;
+    margin: 30px 5px;
+}
+.divider::before, .divider::after {
+    content: ''; flex: 1; border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+.divider:not(:empty)::before { margin-right: .5em; }
+.divider:not(:empty)::after { margin-left: .5em; }
+
+.create-new-btn {
+    width: 100%;
+    padding: 13px;
+    font-size: 16px;
+}
+
+
+/* ---------------------------------------------------
+   CREATE ROOM PAGE
+--------------------------------------------------- */
+.create-room-card {
+    width: 380px;
+    padding: 35px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 25px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 35px rgba(0,0,0,0.35);
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.input-group .input-field {
+    margin-top: 0;
+    flex-grow: 1;
+}
+
+.input-group .gen-btn {
+    padding: 13px 15px;
+    flex-shrink: 0;
+}
+
+.create-room-btn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 13px;
+    font-size: 16px;
+}
+
+.back-link {
+    display: block;
+    margin-top: 20px;
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+.back-link:hover { color: #00c8ff; }
+
+
+/* ---------------------------------------------------
+   CHAT PAGE
+--------------------------------------------------- */
+.chat-body {
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(145deg, #1e1e2f, #141420);
+}
+
+.chat-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    height: 65px;
+    background: rgba(30, 30, 45, 0.7);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    z-index: 100;
+}
+
+.chat-box {
+    position: absolute;
+    top: 65px;
+    bottom: 80px;
+    left: 0;
+    right: 0;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.message {
+    padding: 12px 18px;
+    margin: 12px 0;
+    max-width: 70%;
+    border-radius: 18px;
+    animation: fadeIn 0.3s ease;
+    backdrop-filter: blur(6px);
+    word-wrap: break-word;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.mine {
+    margin-left: auto;
+    background: linear-gradient(135deg, #00eaff, #008cff);
+    color: #fff;
+    box-shadow: 0 5px 15px rgba(0,188,255,0.3);
+}
+
+.theirs {
+    margin-right: auto;
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+}
+
+.input-area {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 20px;
+    background: rgba(30, 30, 45, 0.7);
+    backdrop-filter: blur(14px);
+    z-index: 100;
+}
+
+.emoji-btn {
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    padding: 8px;
+    border-radius: 50%;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.7);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.emoji-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.input-area input {
+    flex: 1;
+    padding: 12px 15px;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+    font-size: 15px;
+}
+
+.send-btn {
+    padding: 12px 18px;
+    font-size: 18px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00eaff, #008cff);
+    color: #fff;
+    box-shadow: 0 5px 15px rgba(0,188,255,0.4);
+    transition: 0.3s;
+}
+.send-btn:hover { transform: scale(1.1); }
+
+.leave-btn {
+    padding: 10px 20px;
+    background: #ff3b3b;
+    border-radius: 12px;
+    font-size: 16px;
+    color: white;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+.leave-btn:hover {
+    background: #d32f2f;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(255, 0, 0, 0.4);
+}
+.leave-btn:active { transform: scale(0.95); }
+
+/* Custom Scrollbar */
+.chat-box::-webkit-scrollbar { width: 8px; }
+.chat-box::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); }
+.chat-box::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #00eaff, #008cff); border-radius: 10px; }
+.chat-box { scrollbar-width: thin; scrollbar-color: #009dff rgba(255, 255, 255, 0.05); }
+
+
+/* ---------------------------------------------------
+   MODALS (Email, User List, Profile)
+--------------------------------------------------- */
+.hidden {
+    display: none !important;
+}
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    position: relative;
+    width: 350px;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 25px 30px;
+    background: rgba(30, 30, 45, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
+    text-align: center;
+}
+
+.close-btn {
+    position: absolute;
+    top: 5px;
+    right: 15px;
+    background: transparent;
+    font-size: 28px;
+    color: rgba(255, 255, 255, 0.7);
+    transition: transform 0.2s, color 0.2s;
+}
+.close-btn:hover { color: white; transform: scale(1.1); }
+
+/* User List Modal */
+.user-count {
+    margin-left: 10px;
+    background: rgba(0, 200, 255, 0.2);
+    color: #00eaff;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 13px;
+    border: 1px solid rgba(0, 200, 255, 0.4);
+}
+
+.user-list {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.user-list-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.user-list-item:last-child { border-bottom: none; }
+
+.user-list-pic {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Profile Edit Modal */
+.pfp-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 15px auto;
+}
+
+.profile-modal-pic {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255, 255, 255, 0.5);
+}
+
+.pfp-upload-label {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    width: 35px;
+    height: 35px;
+    background: #008cff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    cursor: pointer;
+    border: 2px solid #1e1e2f;
+    transition: transform 0.2s;
+}
+.pfp-upload-label:hover { transform: scale(1.1); }
+
+#profileModal textarea.input-field {
+    resize: vertical;
+    min-height: 80px;
+    font-family: 'Poppins', sans-serif;
+}

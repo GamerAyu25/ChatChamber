@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ChatChamber - Lobby</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="login-body"> <!-- Using login-body for consistent background -->
+    <!-- Animated Glow Blobs -->
+    <div class="glow-circle circle1"></div>
+    <div class="glow-circle circle2"></div>
+
+    <div class="top-bar">
+        <div class="profile-info-trigger" onclick="showProfileModal()">
+            <img id="userPhoto" class="profile-pic" alt="User Photo"/>
+            <span id="userName">Loading...</span>
+        </div>
+        <button onclick="logout()" class="logout-btn">Logout</button>
+    </div>
+
+    <!-- ===== NEW LOBBY CARD LAYOUT ===== -->
+    <div class="lobby-container">
+        <div class="lobby-card login-animate">
+            <h2>Welcome, <span id="userNameLobby"></span>!</h2>
+            <p class="subtitle">Join a friend's room or create your own private space.</p>
+
+            <!-- Join Room Section -->
+            <div class="join-section">
+                <input type="text" id="roomIdInput" class="input-field" placeholder="Enter Room ID to Join" />
+                <button onclick="joinRoom()" class="neon-btn">Join</button>
+            </div>
+
+            <!-- Divider -->
+            <div class="divider">OR</div>
+
+            <!-- Create Room Button -->
+            <button onclick="goToCreateRoom()" class="neon-outline-btn create-new-btn">
+                Create a New Room
+            </button>
+        </div>
+    </div>
+    <!-- ================================ -->
+
+    <!-- Profile Edit Modal (from previous step) -->
+    <div id="profileModal" class="modal-backdrop hidden">
+        <div class="modal-content login-animate">
+            <button class="close-btn" onclick="hideProfileModal()">&times;</button>
+            <h2 class="title-glow">Edit Profile</h2>
+            <div class="pfp-container">
+                <img id="pfpPreview" class="profile-modal-pic" alt="Profile Preview"/>
+                <label for="pfpInput" class="pfp-upload-label">✏️</label>
+                <input type="file" id="pfpInput" onchange="previewImage(event)" accept="image/*" style="display: none;">
+            </div>
+            <input type="text" id="nicknameInput" class="input-field" placeholder="Nickname">
+            <textarea id="bioInput" class="input-field" placeholder="Tell us about yourself..." rows="3"></textarea>
+            <button id="saveProfileBtn" onclick="saveProfile()" class="neon-btn" style="width: 100%; margin-top: 20px;">Save Changes</button>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-storage-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

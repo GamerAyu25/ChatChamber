@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ChatChamber - Login</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+</head>
+
+<body class="login-body">
+    <!-- Animated Glow Blobs -->
+    <div class="glow-circle circle1"></div>
+    <div class="glow-circle circle2"></div>
+
+    <div class="login-card login-animate">
+        <h1 class="title-glow">ChatChamber</h1>
+        <p class="subtitle">Create private chat rooms for friends' seamless conversations.</p>
+
+        <!-- Google Login Button -->
+        <button onclick="googleLogin()" class="google-btn neon-btn">
+            <img src="https://www.svgrepo.com/show/355037/google.svg" alt="Google icon"/>
+            Sign in with Google
+        </button>
+
+        <!-- Email Login Button -->
+        <button onclick="showEmailLogin()" class="email-btn neon-outline-btn">
+            Sign in with Email
+        </button>
+    </div>
+
+    <!-- Email Login Popup (Hidden by default) -->
+    <div id="emailLoginBox" class="email-login-box hidden">
+        <h2 class="title-glow">Email Login</h2>
+        <input type="email" placeholder="Email" class="input-field" style="color: black;">
+        <input type="password" placeholder="Password" class="input-field" style="color: black;">
+        <button class="neon-btn" style="width: 100%; margin-top: 15px;">Login / Sign Up</button>
+        <button onclick="hideEmailLogin()" class="close-box">Close</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chat Room</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="chat-body">
+
+    <!-- The header is now clickable to show the user list -->
+    <div class="chat-header" onclick="showUserList()" style="cursor: pointer;">
+        <div>
+            <span id="roomIdLabel"></span>
+            <span id="userCountLabel" class="user-count"></span>
+        </div>
+        <button onclick="leaveRoom(event)" class="leave-btn glow-btn">
+            <span>Leave Room</span>
+        </button>
+    </div>
+
+    <div id="chatMessages" class="chat-box"></div>
+
+    <div class="input-area">
+        <!-- ===== NEW EMOJI BUTTON ===== -->
+        <button id="emoji-btn" class="emoji-btn">😊</button>
+        <!-- =========================== -->
+        <input id="messageInput" placeholder="Type a message..." onkeypress="if(event.key==='Enter')sendMessage()" />
+        <button onclick="sendMessage()" class="send-btn">➤</button>
+    </div>
+
+    <!-- ===== USER LIST MODAL (Initially Hidden) ===== -->
+    <div id="userListModal" class="modal-backdrop hidden">
+        <div class="modal-content login-animate">
+            <button class="close-btn" onclick="hideUserList()">&times;</button>
+            <h2 class="title-glow">Online Users</h2>
+            <div id="userListContainer" class="user-list">
+                <!-- User items will be injected here by JavaScript -->
+            </div>
+        </div>
+    </div>
+    <!-- ============================================= -->
+
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-storage-compat.js"></script>
+    
+    <!-- ===== EMOJI PICKER LIBRARY SCRIPT ===== -->
+    <script src="https://cdn.jsdelivr.net/npm/@joeattardi/emoji-button@4.6.4/dist/index.min.js"></script>
+    <!-- ========================================= -->
+
+    <script src="script.js"></script>
+</body>
+</html>
